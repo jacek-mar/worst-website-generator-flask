@@ -1,6 +1,7 @@
 # 🌐 THE FORCE AWAKENS - WEBSITE GENERATOR 2.0
 
 > *Because sometimes you need to make something SO bad it's actually amazing.*
+<img width="1194" height="796" alt="wwg2 0 flask" src="https://github.com/user-attachments/assets/eab9cb62-9aee-4fba-9fee-b963a846a7f4" />
 
 ---
 
