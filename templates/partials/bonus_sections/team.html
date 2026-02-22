@@ -1,0 +1,17 @@
+<section class="section section-team">
+  <h2>Meet Our Team</h2>
+  <div class="team-grid">
+    {% for i in range(section.item_count) %}
+    <div class="team-member">
+      <div class="team-avatar">
+        <svg viewBox="0 0 100 100" width="80" height="80">
+          <circle cx="50" cy="35" r="25" fill="currentColor"/>
+          <ellipse cx="50" cy="90" rx="35" ry="25" fill="currentColor"/>
+        </svg>
+      </div>
+      <h4>Alex</h4>
+      <p>Chief Executive Alex</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

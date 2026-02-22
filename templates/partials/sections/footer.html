@@ -1,0 +1,12 @@
+<footer class="section-footer">
+  <div class="footer-content">
+    <p class="footer-tagline">{{ generation.subtitle }}</p>
+    <div class="footer-links">
+      {% for label in generation.nav_labels %}
+      <a href="#" class="footer-link">{{ label }}</a>
+      {% endfor %}
+    </div>
+    <p class="footer-copyright">© 2026 {{ generation.title }}. All rights reserved.</p>
+    <p class="footer-legal">Use of this site constitutes acceptance of our Terms of Service and Privacy Policy.</p>
+  </div>
+</footer>

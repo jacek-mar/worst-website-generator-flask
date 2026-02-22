@@ -1,0 +1,12 @@
+<section class="section section-features">
+  <h2 class="section-headline">{{ section.headline }}</h2>
+  <div class="features-grid features-{{ section.item_count }}">
+    {% for item in section.items %}
+    <div class="feature-card">
+      <span class="feature-icon">{{ item.icon }}</span>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.body }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

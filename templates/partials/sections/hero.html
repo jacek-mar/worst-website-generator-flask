@@ -1,0 +1,14 @@
+<section class="section section-hero">
+  {% if section.badge %}
+  <div class="hero-badge">{{ section.badge }}</div>
+  {% endif %}
+  <h1 class="hero-title">{{ generation.title }}</h1>
+  <p class="hero-subtitle">{{ generation.subtitle }}</p>
+  <div class="hero-ctas">
+    <a href="#" class="btn-primary hero-cta-primary">{{ generation.cta_primary }}</a>
+    <a href="#" class="btn-secondary hero-cta-secondary">{{ generation.cta_secondary }}</a>
+  </div>
+  {% if generation.settings.chaos_level >= 4 %}
+  <canvas id="hero-canvas" width="800" height="400"></canvas>
+  {% endif %}
+</section>

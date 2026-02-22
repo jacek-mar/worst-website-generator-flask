@@ -1,0 +1,11 @@
+<section class="section section-faq">
+  <h2 class="section-headline">{{ section.headline }}</h2>
+  <div class="faq-list">
+    {% for item in section.items %}
+    <div class="faq-item">
+      <h4>{{ item.title }}</h4>
+      <p>{{ item.body }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,11 @@
+<section class="section section-gallery">
+  <h2 class="section-headline">{{ section.headline }}</h2>
+  <div class="gallery-grid gallery-{{ section.item_count }}">
+    {% for item in section.items %}
+    <div class="gallery-item">
+      <div class="gallery-placeholder">{{ item.icon or '📷' }}</div>
+      <p class="gallery-caption">{{ item.title }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

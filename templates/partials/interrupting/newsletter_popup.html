@@ -1,0 +1,11 @@
+<div class="popup newsletter-popup" id="newsletter-popup" hidden>
+  <div class="popup-content">
+    <h3>Wait! Don't Leave!</h3>
+    <p>Join our newsletter! We promise not to send too many emails. (We lie.)</p>
+    <form onsubmit="event.preventDefault(); document.getElementById('newsletter-popup').hidden=true;">
+      <input type="email" placeholder="your@email.com" required>
+      <button type="submit">Subscribe!</button>
+    </form>
+    <button class="popup-close" onclick="document.getElementById('newsletter-popup').hidden=true">✕</button>
+  </div>
+</div>

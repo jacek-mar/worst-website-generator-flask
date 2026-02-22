@@ -1,0 +1,14 @@
+<section class="section section-stats">
+  <h2>The Numbers Speak For Themselves (Terms Apply)</h2>
+  <div class="stats-grid">
+    {% for item in section.items %}
+    <div class="stat-card">
+      <div class="stat-value">{{ item.body }}</div>
+      <div class="stat-label">{{ item.title }}</div>
+      {% if item.icon %}
+      <div class="stat-caption">{{ item.icon }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>

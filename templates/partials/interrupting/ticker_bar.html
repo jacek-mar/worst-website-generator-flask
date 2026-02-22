@@ -1,0 +1,12 @@
+<div class="ticker-bar" id="ticker-bar" hidden>
+  <div class="ticker-track">
+    {% for msg in generation.ticker_messages %}
+    <span class="ticker-item">{{ msg }} &nbsp;•&nbsp;</span>
+    {% endfor %}
+  </div>
+  <div class="ticker-track" aria-hidden="true">
+    {% for msg in generation.ticker_messages %}
+    <span class="ticker-item">{{ msg }} &nbsp;•&nbsp;</span>
+    {% endfor %}
+  </div>
+</div>

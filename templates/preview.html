@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Preview — {{ generation.title }}{% endblock %}
+
+{% block body_class %}preview-page{% endblock %}
+
+{% block extra_head %}
+{% if font_scheme.google_fonts_url %}
+<link rel="stylesheet" href="{{ font_scheme.google_fonts_url }}">
+{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/preview.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Fixed control bar -->
+<div class="preview-control-bar">
+  <a href="{{ url_for('views.generator') }}" class="back-link">← Generator</a>
+  <span class="gen-meta">
+    Seed: {{ generation.seed }} · v{{ generation.version }} · Chaos: {{ generation.settings.chaos_level }}
+  </span>
+  <div class="control-actions">
+    <form method="POST" action="{{ url_for('api.sabotage') }}" style="display:inline">
+      <input type="hidden" name="id" value="{{ generation.id }}">
+      <button type="submit" class="btn-worse">💀 Make It Worse</button>
+    </form>
+    <a href="{{ url_for('api.download', gen_id=generation.id) }}"
+       class="btn-download">⬇ Download ZIP</a>
+  </div>
+</div>
+
+<!-- Generated page root - CSS variables injected inline -->
+{% set page_classes = 'generated-page layout-' + generation.settings.layout_id %}
+{% if generation.settings.interruptions.ticker %}{% set page_classes = page_classes + ' has-ticker' %}{% endif %}
+{% if generation.settings.interruptions.urgency_bar %}{% set page_classes = page_classes + ' has-urgency' %}{% endif %}
+<div class="{{ page_classes }}" style="
+  --bg: {{ color_scheme.background }};
+  --bg2: {{ color_scheme.background_secondary }};
+  --surface: {{ color_scheme.surface }};
+  --text: {{ color_scheme.text }};
+  --text2: {{ color_scheme.text_secondary }};
+  --muted: {{ color_scheme.text_muted }};
+  --a1: {{ color_scheme.accent1 }};
+  --a2: {{ color_scheme.accent2 }};
+  --a3: {{ color_scheme.accent3 }};
+  --border: {{ color_scheme.border }};
+  --glow: {{ color_scheme.glow }};
+  --danger: {{ color_scheme.danger }};
+  --success: {{ color_scheme.success }};
+  --font-heading: {{ font_scheme.heading_family }};
+  --font-body: {{ font_scheme.body_family }};
+  --font-accent: {{ font_scheme.accent_family }};
+  --font-heading-weight: {{ font_scheme.heading_weight }};
+  --font-body-weight: {{ font_scheme.body_weight }};
+  --font-accent-weight: {{ font_scheme.accent_weight }};
+">
+
+  <!-- Chaos nav bar -->
+  <nav class="bad-nav" id="bad-nav">
+    <div class="nav-links">
+      {% for label in generation.nav_labels %}
+      <a href="#" class="nav-link">{{ label }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+
+  <!-- Section dispatch -->
+  {% for section in generation.sections %}
+    {% set tmpl = section_type_registry[section.type].template %}
+    {% include "partials/" + tmpl %}
+  {% endfor %}
+
+  <!-- Interrupting elements -->
+  {% if generation.settings.interruptions.ticker %}
+    {% include "partials/interrupting/ticker_bar.html" %}
+  {% endif %}
+  {% if generation.settings.interruptions.cookie_banner %}
+    {% include "partials/interrupting/cookie_banner.html" %}
+  {% endif %}
+  {% if generation.settings.interruptions.newsletter_popup %}
+    {% include "partials/interrupting/newsletter_popup.html" %}
+  {% endif %}
+  {% if generation.settings.interruptions.urgency_bar %}
+    {% include "partials/interrupting/urgency_progress_bar.html" %}
+  {% endif %}
+  {% if generation.settings.interruptions.exit_popup %}
+    {% include "partials/interrupting/exit_intent_popup.html" %}
+  {% endif %}
+  {% if generation.settings.interruptions.floating_ad %}
+    {% include "partials/interrupting/floating_ad_banner.html" %}
+  {% endif %}
+  {% if generation.settings.interruptions.purchase_toasts %}
+    {% include "partials/interrupting/fake_purchase_toast.html" %}
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Pass generation data to JS
+  const GENERATION = {{ generation_dict | tojson | safe }};
+  const CHAOS_LEVEL = {{ generation.settings.chaos_level }};
+  const BONUS_ELEMENT = "{{ generation.bonus_element }}";
+</script>
+<script src="{{ url_for('static', filename='js/preview.js') }}"></script>
+<script src="{{ url_for('static', filename='js/interruptions.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bonus_elements.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bad_interactions.js') }}"></script>
+{% if generation.settings.chaos_level >= 4 %}
+<script src="{{ url_for('static', filename='js/canvas.js') }}"></script>
+{% endif %}
+{% endblock %}

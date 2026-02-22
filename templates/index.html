@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Worst Website Generator — Build Terrible Websites{% endblock %}
+
+{% block body_class %}home-page has-topnav{% endblock %}
+
+{% block content %}
+<!-- FX: Scanlines overlay rendered via CSS on body.home-page -->
+
+<div class="home-wrap">
+
+  <!-- ═══ HERO ═══════════════════════════════════════════════════════════════ -->
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="hero-badge">
+        ⭐ POST-HACKATHON EDITION: KILO LEAGUE "WORST WEBSITE EVER" ⭐
+      </div>
+      <h1 class="hero-title">
+        <span class="typewriter-line" id="title-line-1">THE FORCE AWAKENS</span><br>
+        <span class="typewriter-line" id="title-line-2">WEBSITE GENERATOR</span>
+      </h1>
+      <p class="hero-sub">
+        Fight evil with good: Python edition
+      </p>
+      <p class="hero-sub">
+        Build any website. Build it terribly. Download the evidence.
+      </p>
+      <a href="{{ url_for('views.generator') }}" class="hero-cta">
+        ► START GENERATING
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ STATS ROW ════════════════════════════════════════════════════════ -->
+  <section class="home-stats">
+    <div class="stat-item">
+      <span class="stat-value">47,832</span>
+      <span class="stat-label">Pages Generated</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">11</span>
+      <span class="stat-label">Lawsuits Pending</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">4.2★</span>
+      <span class="stat-label">Average Rating</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">0</span>
+      <span class="stat-label">Satisfied Users</span>
+    </div>
+  </section>
+
+  <!-- ═══ HOW IT WORKS ════════════════════════════════════════════════════ -->
+  <section class="home-how">
+    <h2 class="section-label">// HOW IT WORKS</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <span class="how-num">01</span>
+        <strong>Choose Category</strong>
+        <p>Pick from 7 categories of digital disaster: startups, portfolios, finance scams, and more.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">02</span>
+        <strong>Configure Chaos</strong>
+        <p>Set your chaos level from 0 (mild inconvenience) to 10 (pure chaos). Add interruptions.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">03</span>
+        <strong>Generate Disaster</strong>
+        <p>Our engine deterministically assembles your perfectly terrible website from seed.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">04</span>
+        <strong>Download Evidence</strong>
+        <p>Export a fully self-contained ZIP. Share it. Deny everything.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EXAMPLE OUTPUT (fake browser chrome) ═══════════════════════════ -->
+  <section class="home-example">
+    <h2 class="section-label">// EXAMPLE OUTPUT</h2>
+    <div class="browser-chrome">
+      <div class="browser-bar">
+        <span class="browser-dots">
+          <span class="dot dot-r"></span>
+          <span class="dot dot-y"></span>
+          <span class="dot dot-g"></span>
+        </span>
+        <span class="browser-url">http://www.bestwebsite4u.biz/index.htm</span>
+      </div>
+      <div class="browser-content">
+        <div class="fake-page-bg">
+          <div class="fake-star-1">★</div>
+          <div class="fake-star-2">☆</div>
+          <div class="fake-star-3">★</div>
+          <div class="fake-page-content">
+            <p class="fake-title" style="font-family: 'Comic Sans MS', cursive; color: #FF00FF; font-size: 1.4rem;">
+              WELCOME TO MY WEBSITE!!!
+            </p>
+            <p style="color: #00FF00; font-size: 0.8rem;">
+              Under Construction 🚧 — Please come back in 1997
+            </p>
+            <div class="fake-btns">
+              <span class="fake-btn" style="background:#FF0000; transform:rotate(-3deg);">CLICK HERE</span>
+              <span class="fake-btn" style="background:#0000FF; transform:rotate(2deg);">NO HERE</span>
+            </div>
+            <div class="fake-counter">
+              Visitor #: <strong>000042</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ════════════════════════════════════════════════════ -->
+  <section class="home-testimonials">
+    <h2 class="section-label">// WHAT USERS ARE SAYING</h2>
+    <div class="testimonials-row">
+      <div class="home-testimonial">
+        <p class="home-quote">"Finally, a website generator that matches my design skills."</p>
+        <p class="home-author">— D. Krueger, "Web Developer"</p>
+      </div>
+      <div class="home-testimonial">
+        <p class="home-quote">"I showed this to a client. They fired me. Worth it."</p>
+        <p class="home-author">— J. Thompson, Freelancer</p>
+      </div>
+      <div class="home-testimonial">
+        <p class="home-quote">"Our legal team has reviewed this and we are not commenting at this time."</p>
+        <p class="home-author">— Anonymous, Fortune 500</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FINAL CTA ═══════════════════════════════════════════════════════ -->
+  <section class="home-final-cta">
+    <p class="final-cta-text">Ready to create your masterpiece?</p>
+    <a href="{{ url_for('views.generator') }}" class="hero-cta">► START GENERATING</a>
+    <p class="final-cta-warn">Warning: May cause professional consequences.</p>
+  </section>
+
+  <!-- ═══ FOOTER ═══════════════════════════════════════════════════════ -->
+  <footer class="home-footer">
+    <p>© 2026 Worst Website Generator 2.0 · All Rights Reserved · No Refunds · Not Our Problem</p>
+    <p class="home-footer-links">
+      <a href="https://github.com/jacek-mar/worst-website-generator-flask" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </p>
+    <p class="home-footer-micro">
+      By using this service you agree to our Terms of Service, Privacy Policy, Cookie Policy,
+      Sandwich Policy, and the Geneva Convention (amended). We are not responsible for any
+      websites generated, deployed, or weaponized using this tool.
+    </p>
+  </footer>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Simple typewriter effect for hero title
+  (function() {
+    const lines = document.querySelectorAll('.typewriter-line');
+    lines.forEach((el, i) => {
+      const text = el.textContent;
+      el.textContent = '';
+      el.style.visibility = 'visible';
+      let j = 0;
+      setTimeout(() => {
+        const iv = setInterval(() => {
+          el.textContent += text[j++];
+          if (j >= text.length) clearInterval(iv);
+        }, 55);
+      }, i * (text.length * 55 + 200));
+    });
+  })();
+</script>
+{% endblock %}

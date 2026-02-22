@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block title %}Generator — Worst Website Generator{% endblock %}
+
+{% block body_class %}has-topnav{% endblock %}
+
+{% block content %}
+<div class="wizard-container">
+
+  <!-- Wizard header -->
+  <div class="wizard-header">
+    <a href="{{ url_for('views.index') }}" class="wizard-back">← Home</a>
+    <div class="wizard-title-block">
+      <h1 class="wizard-title">Configure Your Disaster</h1>
+      <p class="wizard-sub">5 steps to a perfectly terrible website</p>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="wizard-progress" id="wizard-progress">
+    <div class="step-bubble active" data-step="1" title="Category">1</div>
+    <div class="step-connector"></div>
+    <div class="step-bubble" data-step="2" title="Layout">2</div>
+    <div class="step-connector"></div>
+    <div class="step-bubble" data-step="3" title="Sections">3</div>
+    <div class="step-connector"></div>
+    <div class="step-bubble" data-step="4" title="Style">4</div>
+    <div class="step-connector"></div>
+    <div class="step-bubble" data-step="5" title="Extras">5</div>
+  </div>
+
+  <form id="generator-form" method="POST" action="{{ url_for('api.generate') }}">
+
+    <!-- Restore settings from "Make it Worse" flow (populated by views.py) -->
+    <div id="wizard-restore"
+         data-restore='{% if restore_data %}{{ restore_data | tojson }}{% endif %}'
+         data-start-step="{{ start_step | default(1) }}"></div>
+
+    <!-- ── STEP 1: Category ────────────────────────────────────────────── -->
+    <div class="wizard-step" data-step="1">
+      <div class="step-header">
+        <span class="step-label">Step 1 of 5</span>
+        <h2 class="step-title">Choose Your Disaster Category</h2>
+        <p class="step-desc">What kind of terrible website are we building today?</p>
+      </div>
+      <div class="category-grid">
+        {% for cat in categories %}
+        <label class="category-tile app-tile">
+          <input type="radio" name="category" value="{{ cat.id }}"
+                 {% if loop.first %}checked{% endif %}>
+          <span class="cat-emoji">{{ cat.emoji }}</span>
+          <span class="cat-name">{{ cat.name }}</span>
+          <span class="cat-desc">{{ cat.description }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ── STEP 2: Layout ──────────────────────────────────────────────── -->
+    <div class="wizard-step" data-step="2" hidden>
+      <div class="step-header">
+        <span class="step-label">Step 2 of 5</span>
+        <h2 class="step-title">Choose Your Layout</h2>
+        <p class="step-desc">How should the suffering be arranged?</p>
+      </div>
+      <div class="layout-grid">
+        {% for layout in layouts %}
+        <label class="layout-card app-tile">
+          <input type="radio" name="layout_id" value="{{ layout.id }}"
+                 {% if loop.first %}checked{% endif %}>
+          <span class="layout-name">{{ layout.name }}</span>
+          <pre class="layout-ascii">{{ layout.ascii_mockup }}</pre>
+          <span class="layout-desc">{{ layout.description }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ── STEP 3: Sections ────────────────────────────────────────────── -->
+    <div class="wizard-step" data-step="3" hidden>
+      <div class="step-header">
+        <span class="step-label">Step 3 of 5</span>
+        <h2 class="step-title">Choose Your Sections</h2>
+        <p class="step-desc">
+          Select the sections to include. Hero and Footer are required.
+          <span class="step-hint">✨ 1–2 surprise bonus sections will be added automatically.</span>
+        </p>
+      </div>
+      <div class="sections-grid">
+        {% for st_id, st in section_types.items() %}
+        <label class="section-checkbox {% if st.required %}section-required{% endif %}">
+          <input type="checkbox" name="sections" value="{{ st_id }}"
+                 {% if st_id in default_sections %}checked{% endif %}
+                 {% if st.required %}data-required="true"{% endif %}>
+          <span class="section-name">{{ st.name }}</span>
+          {% if st.required %}<span class="required-badge">🔒 Required</span>{% endif %}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ── STEP 4: Style ───────────────────────────────────────────────── -->
+    <div class="wizard-step" data-step="4" hidden>
+      <div class="step-header">
+        <span class="step-label">Step 4 of 5</span>
+        <h2 class="step-title">Choose Your Style</h2>
+        <p class="step-desc">Pick colors, fonts, and how bad it gets.</p>
+      </div>
+
+      <div class="style-cards">
+        <div class="style-card">
+          <label class="style-label">
+            <span class="style-label-text">🎨 Color Scheme</span>
+            <select name="color_scheme_id" id="color-select">
+              {% for cs in color_schemes %}
+              <option value="{{ cs.id }}"
+                      data-bg="{{ cs.background }}"
+                      data-a1="{{ cs.accent1 }}"
+                      data-a2="{{ cs.accent2 }}"
+                      data-text="{{ cs.text }}">{{ cs.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <div class="color-preview" id="color-preview">
+            <div class="preview-swatch" style="background:#000080;"></div>
+            <div class="preview-swatch" style="background:#FF00FF;"></div>
+            <div class="preview-swatch" style="background:#00FFFF;"></div>
+            <div class="preview-swatch" style="background:#FFFFFF;"></div>
+          </div>
+        </div>
+
+        <div class="style-card">
+          <label class="style-label">
+            <span class="style-label-text">✒️ Font Combination</span>
+            <select name="font_scheme_id" id="font-select">
+              {% for fs in font_schemes %}
+              <option value="{{ fs.id }}"
+                      data-heading="{{ fs.heading_family }}"
+                      data-body="{{ fs.body_family }}">{{ fs.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <div class="font-preview" id="font-preview">
+            <span class="font-heading-sample" style="font-family: Impact, fantasy;">HEADING EXAMPLE</span>
+            <span class="font-body-sample" style="font-family: 'Comic Sans MS', cursive;">Body text sample goes here</span>
+          </div>
+        </div>
+
+        <div class="style-card" id="chaos-card">
+          <div class="chaos-label-row">
+            <span class="style-label-text">💀 Chaos Level</span>
+            <span class="chaos-value-display">
+              <span id="chaos-emoji">😤</span>
+              <span id="chaos-display">5</span>
+              <span id="chaos-name">Actively Hostile</span>
+            </span>
+          </div>
+          <input type="range" name="chaos_level" min="0" max="10" value="5"
+                 id="chaos-slider">
+          <div class="chaos-scale-labels">
+            <span>0 — Mild Inconvenience</span>
+            <span>5 — Actively Hostile</span>
+            <span>10 — Pure Chaos</span>
+          </div>
+          <div class="chaos-interruptions-preview" id="chaos-preview">
+            <!-- Updated live by wizard.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STEP 5: Extras ──────────────────────────────────────────────── -->
+    <div class="wizard-step" data-step="5" hidden>
+      <div class="step-header">
+        <span class="step-label">Step 5 of 5</span>
+        <h2 class="step-title">Finishing Touches</h2>
+        <p class="step-desc">Add chaos elements and pick a preset — or roll your own.</p>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="presets-section">
+        <h3 class="extras-subtitle">⚡ Quick Presets</h3>
+        <div class="presets-grid">
+          {% for preset_id, preset in presets.items() %}
+          <button type="button" class="preset-btn"
+                  data-preset="{{ preset_id }}"
+                  data-settings='{{ preset | tojson }}'>
+            {{ preset.name }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Interrupting Elements -->
+      <div class="interruptions-section">
+        <h3 class="extras-subtitle">🚨 Interrupting Elements</h3>
+        <p class="interruptions-hint">These will attack your visitor during their browsing experience.</p>
+        <div class="interruptions-grid">
+          {% set int_items = [
+            ("ticker",           "📢", "Scrolling Ticker Bar",    "Scrolling text strip at the top"),
+            ("cookie_banner",    "🍪", "Cookie Consent Banner",   "All three buttons accept cookies"),
+            ("exit_popup",       "🚪", "Exit Intent Popup",       "Triggers when mouse leaves viewport"),
+            ("newsletter_popup", "📧", "Newsletter Popup",        "Closing it subscribes you anyway"),
+            ("floating_ad",      "💸", "Floating Ad Banner",      "Close button dodges your cursor"),
+            ("purchase_toasts",  "🛍️", "Fake Purchase Toasts",    "Brenda from Ohio just bought!"),
+            ("urgency_bar",      "⏰", "Urgency Progress Bar",    "Offer ends in 00:11:59 (resets)"),
+          ] %}
+          {% for field, emoji, label, hint in int_items %}
+          <label class="interruption-checkbox">
+            <input type="checkbox" name="{{ field }}" id="int-{{ field }}">
+            <span class="int-emoji">{{ emoji }}</span>
+            <span class="int-label">
+              <strong>{{ label }}</strong>
+              <span class="int-hint">{{ hint }}</span>
+            </span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Seed -->
+      <div class="seed-section">
+        <h3 class="extras-subtitle">🎲 Chaos Seed</h3>
+        <p class="seed-hint">Same seed + same settings = same disaster. Share your seed to share your misery.</p>
+        <div class="seed-row">
+          <input type="number" name="seed" id="seed-input" value="12345"
+                 min="1" max="9999999" class="seed-input">
+          <button type="button" id="randomize-btn" class="randomize-btn">
+            🎲 Randomize Everything
+          </button>
+        </div>
+      </div>
+
+      <!-- Generate -->
+      <button type="submit" class="generate-btn">
+        💣 Generate Disaster
+      </button>
+    </div>
+
+    <!-- Wizard navigation -->
+    <div class="wizard-nav">
+      <button type="button" id="prev-btn" disabled>← Back</button>
+      <button type="button" id="next-btn">Next →</button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/wizard.js') }}"></script>
+{% endblock %}

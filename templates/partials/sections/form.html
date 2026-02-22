@@ -1,0 +1,31 @@
+<section class="section section-form">
+  <h2 class="section-headline">{{ section.headline }}</h2>
+  <form class="chaos-form" onsubmit="return handleChaosFormSubmit(event)">
+    {% for field in section.form_fields %}
+    <div class="form-field">
+      <label>
+        {{ field.label }}
+        {% if field.required %}<span class="req">*</span>{% endif %}
+        {% if field.why_required %}
+        <small class="why">({{ field.why_required }})</small>
+        {% endif %}
+      </label>
+      {% if field.field_type == "textarea" %}
+        <textarea name="{{ field.label | lower | replace(' ', '_') }}"
+                  placeholder="{{ field.placeholder }}"
+                  {% if field.required %}required{% endif %}></textarea>
+      {% elif field.field_type == "select" %}
+        <select name="{{ field.label | lower | replace(' ', '_') }}">
+          <option value="">Choose wisely</option>
+        </select>
+      {% else %}
+        <input type="{{ field.field_type }}"
+               name="{{ field.label | lower | replace(' ', '_') }}"
+               placeholder="{{ field.placeholder }}"
+               {% if field.required %}required{% endif %}>
+      {% endif %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="form-submit">Submit (Irreversible)</button>
+  </form>
+</section>

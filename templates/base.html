@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Worst Website Generator 2.0{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <nav class="app-topnav">
+      <a href="{{ url_for('views.index') }}" class="app-topnav-brand">⚡ WORST WEBSITE GENERATOR 2.0</a>
+      <span class="app-topnav-spacer"></span>
+      <span class="app-topnav-right">
+        <a href="https://github.com/jacek-mar/worst-website-generator-flask" class="topnav-gh" target="_blank" rel="noopener">GitHub ↗</a>
+        &nbsp;·&nbsp; Kilo League · Feb 2026
+      </span>
+    </nav>
+    {% block content %}{% endblock %}
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

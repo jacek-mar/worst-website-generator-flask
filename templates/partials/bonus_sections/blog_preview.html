@@ -1,0 +1,13 @@
+<section class="section section-blog-preview">
+  <h2>Latest From Our Blog</h2>
+  <div class="blog-grid">
+    {% for item in section.items %}
+    <div class="blog-card">
+      <div class="blog-date">Yesterday</div>
+      <h4>{{ item.title }}</h4>
+      <p>{{ item.body }}</p>
+      <a href="#" class="blog-read-more">Read More →</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
